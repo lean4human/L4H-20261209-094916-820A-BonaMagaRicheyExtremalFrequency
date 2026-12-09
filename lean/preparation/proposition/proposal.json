@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Both $k$ and $n$ are positive integers. The alphabet is $\\{0,1\\}$, and the comparison includes every binary word of length $k$, including constant words.",
+      "id": "binary-domain",
+      "lean_fragment": "def bmrBinaryWords (n : ℕ) : Finset (List Bool) :=\n  (Finset.univ : Finset (Fin n → Bool)).image List.ofFn",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\Omega_n^w$ be the set of length-$n$ binary words that do not contain $w$ as a contiguous factor.",
+      "id": "avoidance",
+      "lean_fragment": "def bmrAvoidingWords (w : List Bool) (n : ℕ) : Finset (List Bool) :=\n  (bmrBinaryWords n).filter fun u => ¬ w <:+: u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\rho_n^w=\\frac{\\sum_{v\\in\\Omega_n^w}|v|_1}{n|\\Omega_n^w|}.",
+      "id": "finite-frequency",
+      "lean_fragment": "(∑ u ∈ bmrAvoidingWords w n, (u.count true : ℝ)) /\n    ((n : ℝ) * (bmrAvoidingWords w n).card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\rho^w$ denote the limit of $\\rho_n^w$ as $n\\to\\infty$ when it exists.",
+      "id": "actual-limits",
+      "lean_fragment": "u.length = k ∧ ∃ r : ℝ, Tendsto (bmrFrequency u) atTop (𝓝 r) ∧\n    ∀ v : List Bool, v.length = k →\n      ∃ s : ℝ, Tendsto (bmrFrequency v) atTop (𝓝 s) ∧ s ≤ r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $k\\ge 1$, let $u_k=10^{k-1}$",
+      "id": "candidate-word",
+      "lean_fragment": "def bmrProposedWord (k : ℕ) : List Bool :=\n  true :: List.replicate (k - 1) false",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and let $\\operatorname{rev}(u_k)$ be its reversal.",
+      "id": "reversed-candidate",
+      "lean_fragment": "bmrMaximizesFrequency k (bmrProposedWord k).reverse",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\rho^w\\le\\rho^{u_k}\\qquad\\text{and}\\qquad\\rho^w\\le\\rho^{\\operatorname{rev}(u_k)}.",
+      "id": "universal-upper-bounds",
+      "lean_fragment": "∀ k : ℕ, 1 ≤ k →\n    bmrMaximizesFrequency k (bmrProposedWord k) ∧\n      bmrMaximizesFrequency k (bmrProposedWord k).reverse",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-fff4585fcc3c66016486653993de4d94bb634b51",
+  "reading": {
+    "en": {
+      "contribution": "The proposed Lean submission applies the pinned TrureTuring refutation. At length one, forbidding 1 gives limit zero and forbidding 0 gives limit one. Both nominated words equal 1.",
+      "credit": "Miklós Bóna, Balázs Maga and Jacob Richey pose the claim in §5.3. Their Example 2.10 and Fact 3.1, together with bit complementation, imply a length-two counterexample. TrureTuring formalizes the length-one refutation.",
+      "motivation": "For each positive forbidden-word length, the question asks whether the specified word and its reversal maximize the limiting mean density of ones in binary words avoiding that word.",
+      "statement": "For each nonempty binary word $w$ and each integer $n\\ge 1$, let $\\Omega_n^w$ be the set of length-$n$ binary words that do not contain $w$ as a contiguous factor. Write $|v|_1$ for the number of ones in $v$ and set\n$$\n\\rho_n^w=\\frac{\\sum_{v\\in\\Omega_n^w}|v|_1}{n|\\Omega_n^w|}.\n$$\nLet $\\rho^w$ denote the limit of $\\rho_n^w$ as $n\\to\\infty$ when it exists.\n\nFor every integer $k\\ge 1$, let $u_k=10^{k-1}$ and let $\\operatorname{rev}(u_k)$ be its reversal. Do the limits $\\rho^w$ exist for every $w\\in\\{0,1\\}^k$, with both inequalities\n$$\n\\rho^w\\le\\rho^{u_k}\\qquad\\text{and}\\qquad\\rho^w\\le\\rho^{\\operatorname{rev}(u_k)}.\n$$\nholding for every such $w$?",
+      "title": "Bóna–Maga–Richey’s extremal question on the limiting frequency of ones when forbidding a binary word"
+    },
+    "zh": {
+      "contribution": "拟提交的 Lean 解答引用 TrureTuring 的固定声明。词长为一时，两个候选词均为 1，禁用 1 的极限为零，禁用 0 的极限为一。",
+      "credit": "Miklós Bóna、Balázs Maga 和 Jacob Richey 在第 5.3 节提出断言。同篇例 2.10 和事实 3.1 配合逐位取反推出词长二的反例。TrureTuring 形式化了词长一的否证。",
+      "motivation": "这道题比较禁用单个二进制词时避免词中 1 的极限平均比例，并询问给定词及其反转能否在每个正词长达到最大值。",
+      "statement": "对每个非空二进制词 $w$ 和每个整数 $n\\ge 1$，令 $\\Omega_n^w$ 为所有不含连续因子 $w$ 的长度为 $n$ 的二进制词所成的集合。记 $|v|_1$ 为词 $v$ 中 $1$ 的个数，并令\n$$\n\\rho_n^w=\\frac{\\sum_{v\\in\\Omega_n^w}|v|_1}{n|\\Omega_n^w|}.\n$$\n若 $\\rho_n^w$ 在 $n\\to\\infty$ 时收敛，记其极限为 $\\rho^w$。\n\n对每个整数 $k\\ge 1$，令 $u_k=10^{k-1}$，并记其反转为 $\\operatorname{rev}(u_k)$。是否对每个 $w\\in\\{0,1\\}^k$，极限 $\\rho^w$ 都存在，且以下两个不等式同时成立？\n$$\n\\rho^w\\le\\rho^{u_k}\\qquad\\text{且}\\qquad\\rho^w\\le\\rho^{\\operatorname{rev}(u_k)}.\n$$",
+      "title": "Bóna–Maga–Richey 关于禁用一个二进制词时 1 的极限频率的极值问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-094916-820A-BonaMagaRicheyExtremalFrequency",
+  "review_scope": {
+    "boundary_cases": "At k = 1 the proposed word and its reversal coincide and lose to the other singleton. At k = 2, the bit complement of Example 2.10 gives ρ for 00 strictly above ρ for 10 and 01 from Fact 3.1.",
+    "correspondence": {
+      "conclusion": "At every positive k, each nominated word has a limit at least as large as the actual limit for every competitor of length k.",
+      "correspondence": "The Lean proposition enumerates all Boolean lists, filters by contiguous avoidance, computes the real average, requires convergence, and compares both candidate limits to every competitor.",
+      "definitions": "Section 2 and Definitions 2.1 and 2.4 define the binary words, contiguous-factor avoidance, normalized finite frequency, and limiting frequency.",
+      "hypotheses": "The forbidden length k and the paper's observation length n are positive. All binary words of length k qualify as competitors, including both constant words.",
+      "reviewer": "site-review-tl5gNVEiQ_XyOPvvQZRa8_GG1PZcbbx6GD7zNkrkJdY",
+      "scope": "The registration credits the authors for the claim and for the written results that imply the k = 2 counterexample. It credits TrureTuring for the separate k = 1 formal refutation.",
+      "source_statement": "The opening sentence of §5.3, p. 19, proposes that forbidding 10^(k−1) or its reversal maximizes the limiting frequency of ones among all words of the fixed length k."
+    },
+    "dependencies": "The frozen statement uses Mathlib's binary lists, finite sets, real arithmetic and topology. The proof candidate uses the fixed TrureTuring definitions and its theorem result.",
+    "domains": "The forbidden words are nonempty binary lists of arbitrary positive length. The observation sequences run through the eventual positive tail of the natural numbers.",
+    "nonvacuity": "At any positive observation length there is an avoiding constant word, obtained by complementing the first bit of the forbidden word. Convergence of the finite averages is required for all competitors.",
+    "preparer": "site-publication-fff4585fcc3c66016486653993de4d94bb634b51",
+    "reviewer": "site-review-tl5gNVEiQ_XyOPvvQZRa8_GG1PZcbbx6GD7zNkrkJdY",
+    "source_sha256": "2eaa213893fb28571caa5c38caf234e9a1a3bab0abec0d2027408d61ce1e045c",
+    "target_digest": "8889ee21e81906c4fc81607628262d9ada18f800bf8f3a161d6203c4a02eb014"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Miklós Bóna",
+      "Balázs Maga",
+      "Jacob Richey"
+    ],
+    "locator": "arXiv:2606.06655v2, §5.3, “Extremal ρ values,” opening sentence, printed and PDF p. 19.",
+    "path": "README.md",
+    "prior_credit": "Miklós Bóna, Balázs Maga and Jacob Richey pose the claim in §5.3. Their Example 2.10, Eq. (2.14), gives ρ^11 = 1/2 − √5/10 and Fact 3.1 gives ρ^10 = ρ^01 = 1/2. The bit complement bijection gives ρ^00 = 1/2 + √5/10, so the written results imply a counterexample at k = 2. TrureTuring separately formalized a counterexample at k = 1.",
+    "revision": "fff4585fcc3c66016486653993de4d94bb634b51",
+    "sha256": "2eaa213893fb28571caa5c38caf234e9a1a3bab0abec0d2027408d61ce1e045c"
+  },
+  "source_digest": "2eaa213893fb28571caa5c38caf234e9a1a3bab0abec0d2027408d61ce1e045c",
+  "sources": {
+    "README.md": {
+      "sha256": "2eaa213893fb28571caa5c38caf234e9a1a3bab0abec0d2027408d61ce1e045c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Data.Fintype.Pi\nimport Mathlib.Topology.Instances.Real.Lemmas\n\nopen Filter\nopen scoped BigOperators Topology\n\n/-- Each length-`n` binary word is the list of values of a function on `Fin n`. -/\ndef bmrBinaryWords (n : ℕ) : Finset (List Bool) :=\n  (Finset.univ : Finset (Fin n → Bool)).image List.ofFn\n\n/-- Length-`n` words with no contiguous occurrence of `w` (Definition 2.1). -/\ndef bmrAvoidingWords (w : List Bool) (n : ℕ) : Finset (List Bool) :=\n  (bmrBinaryWords n).filter fun u => ¬ w <:+: u\n\n/-- The mean fraction of ones in the avoiding words (Definition 2.4).\nThe totalized value at zero does not affect the limit at infinity. -/\nnoncomputable def bmrFrequency (w : List Bool) (n : ℕ) : ℝ :=\n  (∑ u ∈ bmrAvoidingWords w n, (u.count true : ℝ)) /\n    ((n : ℝ) * (bmrAvoidingWords w n).card)\n\n/-- For positive `k`, one followed by `k - 1` zeroes. -/\ndef bmrProposedWord (k : ℕ) : List Bool :=\n  true :: List.replicate (k - 1) false\n\n/-- The candidate and every same-length competitor have limits, and the\ncandidate's limit is at least that of each competitor. -/\ndef bmrMaximizesFrequency (k : ℕ) (u : List Bool) : Prop :=\n  u.length = k ∧ ∃ r : ℝ, Tendsto (bmrFrequency u) atTop (𝓝 r) ∧\n    ∀ v : List Bool, v.length = k →\n      ∃ s : ℝ, Tendsto (bmrFrequency v) atTop (𝓝 s) ∧ s ≤ r\n\n/-- Bóna, Maga and Richey, arXiv:2606.06655v2, §5.3, opening sentence. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 1 ≤ k →\n    bmrMaximizesFrequency k (bmrProposedWord k) ∧\n      bmrMaximizesFrequency k (bmrProposedWord k).reverse\n",
+    "state": "preparing",
+    "target_digest": "8889ee21e81906c4fc81607628262d9ada18f800bf8f3a161d6203c4a02eb014"
+  },
+  "target_id": "proposition"
+}
