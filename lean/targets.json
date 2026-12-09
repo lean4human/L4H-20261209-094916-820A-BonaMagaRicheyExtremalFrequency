@@ -24,6 +24,30 @@
           "value": "这个极值问题询问，在每个给定长度下，禁用哪一个二进制词能够使 1 的极限频率达到最大。"
         }
       },
+      "review": {
+        "boundary_cases": "At k = 1 the proposed word and its reversal coincide and lose to the other singleton. At k = 2, the bit complement of Example 2.10 gives ρ for 00 strictly above ρ for 10 and 01 from Fact 3.1.",
+        "correspondence": {
+          "conclusion": "At every positive k, each nominated word has a limit at least as large as the actual limit for every competitor of length k.",
+          "correspondence": "The Lean proposition enumerates all Boolean lists, filters by contiguous avoidance, computes the real average, requires convergence, and compares both candidate limits to every competitor.",
+          "definitions": "Section 2 and Definitions 2.1 and 2.4 define the binary words, contiguous-factor avoidance, normalized finite frequency, and limiting frequency.",
+          "hypotheses": "The forbidden length k and the paper's observation length n are positive. All binary words of length k qualify as competitors, including both constant words.",
+          "reviewer": "site-review-tl5gNVEiQ_XyOPvvQZRa8_GG1PZcbbx6GD7zNkrkJdY",
+          "scope": "The registration credits the authors for the claim and for the written results that imply the k = 2 counterexample. It credits TrureTuring for the separate k = 1 formal refutation.",
+          "source_statement": "The opening sentence of §5.3, p. 19, proposes that forbidding 10^(k−1) or its reversal maximizes the limiting frequency of ones among all words of the fixed length k."
+        },
+        "dependencies": "The frozen statement uses Mathlib's binary lists, finite sets, real arithmetic and topology. The proof candidate uses the fixed TrureTuring definitions and its theorem result.",
+        "domains": "The forbidden words are nonempty binary lists of arbitrary positive length. The observation sequences run through the eventual positive tail of the natural numbers.",
+        "evidence": {
+          "audit_sha256": "3c2184d7c9740f7b5a4f9cc18a514acee48faa7a2e5c7cfed0090579280637d4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e49d6f7a5c6abf2e78fa90bc469e7383c55228646e70f683eaa4c88c6c37d5c2"
+        },
+        "nonvacuity": "At any positive observation length there is an avoiding constant word, obtained by complementing the first bit of the forbidden word. Convergence of the finite averages is required for all competitors.",
+        "preparer": "site-publication-fff4585fcc3c66016486653993de4d94bb634b51",
+        "reviewer": "site-review-tl5gNVEiQ_XyOPvvQZRa8_GG1PZcbbx6GD7zNkrkJdY",
+        "source_sha256": "2eaa213893fb28571caa5c38caf234e9a1a3bab0abec0d2027408d61ce1e045c",
+        "target_digest": "8889ee21e81906c4fc81607628262d9ada18f800bf8f3a161d6203c4a02eb014"
+      },
       "source": {
         "authors": [
           "Miklós Bóna",
@@ -36,7 +60,7 @@
         "revision": "fff4585fcc3c66016486653993de4d94bb634b51",
         "sha256": "2eaa213893fb28571caa5c38caf234e9a1a3bab0abec0d2027408d61ce1e045c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8889ee21e81906c4fc81607628262d9ada18f800bf8f3a161d6203c4a02eb014"
     }
   }

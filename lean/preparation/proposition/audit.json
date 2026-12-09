@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first admissible forbidden length is one and contains both Boolean singletons. At every positive k, both length-k constant words qualify.",
+      "clause": "binary-domain",
+      "conclusion": "The word enumeration spans the entire length-n universe before the avoidance filter. The competitor binder spans the entire length-k universe.",
+      "definitions": "List.ofFn lists the function values in index order. Indexed lookup recovers every length-n Boolean list, so the image is exactly the binary words of length n.",
+      "dependencies": "Mathlib supplies the finite function enumeration, Finset.image, and List.ofFn. Length and indexed lookup give the two directions of the enumeration argument.",
+      "hypotheses": "Positive k makes all length-k forbidden words nonempty. The finite averages in the paper use positive n, which is eventually true along atTop.",
+      "nonvacuity": "The constant Boolean functions witness the observation domain at every n. In particular the competitor quantifier has two distinct choices at k = 1.",
+      "quantifiers": "The target ranges over every natural k with 1 ≤ k. At each observation length n, Finset.univ ranges over every function Fin n → Bool.",
+      "scope_and_credit": "Bóna, Maga and Richey fix the binary alphabet and k ≥ 1 at the start of §2, p. 3. The all-words comparison occurs in §5.3, p. 19.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If n < k, no list of length n contains w, so every length-n list is retained. If n = k, the only list removed is w itself.",
+      "clause": "avoidance",
+      "conclusion": "The retained lists are exactly the words in Definition 2.1. Each retained list has length n and avoids the contiguous factor w.",
+      "definitions": "The relation w <:+: u says that u splits into a prefix, w, and a suffix. Its negation excludes every possible contiguous occurrence.",
+      "dependencies": "Finset.filter restricts the List.ofFn enumeration. The List.IsInfix decomposition expresses the interval test in equation (2.1).",
+      "hypotheses": "There is one forbidden word w of positive length k. Every observation word has length n by membership in bmrBinaryWords n.",
+      "nonvacuity": "For nonempty w, the constant list with symbol opposite the first symbol of w always avoids w, providing at least one retained word.",
+      "quantifiers": "For each forbidden word w and observation length n, the filter tests every length-n binary word u individually.",
+      "scope_and_credit": "The avoidance class comes from Bóna, Maga and Richey, Definition 2.1 and equation (2.1), p. 3. The target uses a single contiguous forbidden factor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean totalizes the quotient at n = 0. The sequence is eventually indexed by positive n, so that initial value has no effect on convergence.",
+      "clause": "finite-frequency",
+      "conclusion": "This real quotient is the mean of the proportions of ones in the avoiding words, exactly the first expression in equation (2.4).",
+      "definitions": "The summand counts ones via List.count true and coerces the count to ℝ. The denominator multiplies n by the avoiding-set cardinality in ℝ.",
+      "dependencies": "The calculation uses Finset.sum and Finset.card, the Boolean list count, and real coercions before multiplication and division.",
+      "hypotheses": "At positive n and for every nonempty w, there is an avoiding constant word, so the denominator is positive.",
+      "nonvacuity": "A word filled with the bit opposite the initial bit of w ensures a nonzero cardinality at every positive observation length.",
+      "quantifiers": "For each w and each observation length n, the sum runs once over every avoiding word of length n.",
+      "scope_and_credit": "Definition 2.4, pp. 3–4, gives the normalized total number of ones. The separate first-hit statistic appears in Definition 2.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive naturals form an eventual tail of atTop. Starting with index zero leaves the paper's limit along n ≥ 1 unchanged.",
+      "clause": "actual-limits",
+      "conclusion": "Both maximization assertions give genuine limiting frequencies for the candidates and competitors. Uniqueness in ℝ identifies every witness with the paper's ρ.",
+      "definitions": "Tendsto atTop into the neighborhood filter 𝓝 expresses convergence of the actual natural-indexed finite frequencies to the stated real.",
+      "dependencies": "The real topology gives uniqueness of limits. Mathlib's natural atTop filter expresses the same tail behavior as the paper's n → ∞.",
+      "hypotheses": "The target requires the candidate length to equal k and requires convergence for every v with length k. The paper states existence after Definition 2.4.",
+      "nonvacuity": "Because Tendsto is inside each existential conjunction, a failure of convergence would falsify the corresponding maximization assertion.",
+      "quantifiers": "For each k and each candidate, one real r witnesses the candidate limit. Each length-k competitor may supply its own real limit s.",
+      "scope_and_credit": "The limit and its existence statement are from Definition 2.4 and the next paragraph, p. 4. The maximization of those limits is in §5.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 the zero block is empty and the candidate equals [true]. The auxiliary function's value at k = 0 is outside the proposition.",
+      "clause": "candidate-word",
+      "conclusion": "The first candidate is exactly the source word 10^(k−1), with a single initial one and a trailing block of zeros.",
+      "definitions": "The first letter is true, which represents 1. List.replicate appends exactly k − 1 copies of false, which represents 0.",
+      "dependencies": "List.cons and List.replicate construct the list, and the elementary natural subtraction identity under 1 ≤ k verifies its length.",
+      "hypotheses": "The outer condition 1 ≤ k ensures that natural subtraction gives the intended replication count and that the word has length k.",
+      "nonvacuity": "The constructed list has length 1 + (k − 1) = k for every admitted k. It is always a valid member of the comparison domain.",
+      "quantifiers": "For every positive natural k, the same candidate expression supplies the forbidden word for the first maximization assertion.",
+      "scope_and_credit": "The word 10^(k−1) appears in the opening sentence of §5.3, p. 19. Section 2 supplies the positive length convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 1 both nominated words are [true]. The conjunction remains meaningful because the same competitor [false] can be used.",
+      "clause": "reversed-candidate",
+      "conclusion": "The second conjunct says that the reversed word's limit is a maximum. Reversing all observation words gives equal finite averages for a word and its reversal.",
+      "definitions": "List.reverse reverses the order of the k letters and preserves length, producing k − 1 zeros followed by one.",
+      "dependencies": "The Lean clause uses List.reverse and the same maximization predicate. The corresponding limit equality follows also from Corollary 2.11.",
+      "hypotheses": "The second candidate uses the same positive length k and the same finite-frequency construction as the first candidate.",
+      "nonvacuity": "Word reversal is an involution and preserves both the list length and count of ones, giving a bijection of the two avoiding sets.",
+      "quantifiers": "At every positive k the second conjunct separately asserts maximization for the reversal, over the same set of competitors.",
+      "scope_and_credit": "Section 5.3, p. 19, nominates the reversal. The paragraph after Corollary 2.11, p. 6, explicitly states reversal invariance of ρ.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 both limiting candidate values equal zero while the competitor [false] has limit one. At k = 2 the paper also supplies values that imply a counterexample.",
+      "clause": "universal-upper-bounds",
+      "conclusion": "The conjunction imposes both weak upper bounds on the same class of competitors. It represents the positive claim whose negation refutes it.",
+      "definitions": "In bmrMaximizesFrequency, s is the competitor limit and r is the candidate limit. The inequality s ≤ r expresses a maximum and allows ties.",
+      "dependencies": "The comparison depends on bmrFrequency and the real order on unique limits. The paper's reversal invariance links the two candidate bounds.",
+      "hypotheses": "Both candidate words and every competitor have length k. The maxima use the actual limits asserted by Tendsto for the candidates and competitors.",
+      "nonvacuity": "Both nominated words belong to the competitor class. At k = 1 the two distinct singleton words have actual limits, so the contradiction is an ordering violation.",
+      "quantifiers": "The outer universal quantifier admits all k ≥ 1. Unfolding either conjunct quantifies over every binary list v of length k.",
+      "scope_and_credit": "Section 5.3 poses the claim. Example 2.10 and Fact 3.1 imply the length-two counterexample via bit complement. TrureTuring separately formalizes the length-one case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e49d6f7a5c6abf2e78fa90bc469e7383c55228646e70f683eaa4c88c6c37d5c2",
+  "repository": "lean4human/L4H-20261209-094916-820A-BonaMagaRicheyExtremalFrequency",
+  "reviewer_operation": "site-review-tl5gNVEiQ_XyOPvvQZRa8_GG1PZcbbx6GD7zNkrkJdY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven anchors cover the full §5.3 opening assertion together with the standing domain and Definitions 2.1 and 2.4. They account for positive lengths, the finite avoiding sets and averages, actual limits, both nominees, all same-length competitors and both weak bounds. The source explicitly asserts limit existence after Definition 2.4, and its reversal identity supports reading the two nominees as equivalent candidates. Example 2.10 and Fact 3.1 imply a written refutation of this positive proposition at k = 2.",
+  "source_digest": "2eaa213893fb28571caa5c38caf234e9a1a3bab0abec0d2027408d61ce1e045c",
+  "target_id": "proposition"
+}
